@@ -10,13 +10,18 @@
     "worker:messages": "tsx watch src/queue/workers/messages.worker.ts",
     "worker:sap": "tsx watch src/queue/workers/sap.worker.ts",
     "worker:import": "tsx watch src/queue/workers/import.worker.ts",
+    "bullboard": "tsx watch src/queue/bullboard-server.ts",
     "workers": "concurrently \"pnpm:worker:*\"",
     "dev:all": "concurrently \"pnpm:dev\" \"pnpm:workers\""
   },
   "dependencies": {
+    "@bull-board/api": "^6.16.4",
+    "@bull-board/hono": "^6.16.4",
+    "@hono/node-server": "^1.19.9",
     "bullmq": "^5.67.2",
     "dotenv": "^17.2.3",
     "drizzle-orm": "^0.45.1",
+    "hono": "^4.11.7",
     "ioredis": "^5.9.2",
     "next": "16.1.6",
     "pg": "^8.18.0",
