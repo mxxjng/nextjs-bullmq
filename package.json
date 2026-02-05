@@ -1,0 +1,40 @@
+{
+  "name": "next-bullmq",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "worker:messages": "tsx watch src/queue/workers/messages.worker.ts",
+    "worker:sap": "tsx watch src/queue/workers/sap.worker.ts",
+    "worker:import": "tsx watch src/queue/workers/import.worker.ts",
+    "workers": "concurrently \"pnpm:worker:*\"",
+    "dev:all": "concurrently \"pnpm:dev\" \"pnpm:workers\""
+  },
+  "dependencies": {
+    "bullmq": "^5.67.2",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.45.1",
+    "ioredis": "^5.9.2",
+    "next": "16.1.6",
+    "pg": "^8.18.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/pg": "^8.16.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^9.2.1",
+    "drizzle-kit": "^0.31.8",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.6",
+    "tailwindcss": "^4",
+    "tsx": "^4.21.0",
+    "typescript": "^5"
+  }
+}

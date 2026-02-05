@@ -1,0 +1,23 @@
+services:
+  db:
+    image: bitnamilegacy/postgresql:17.0.0
+    environment:
+      POSTGRESQL_DATABASE: next-bullmq
+      POSTGRESQL_USERNAME: postgres
+      POSTGRESQL_PASSWORD: postgres
+      POSTGRESQL_TIMEZONE: UTC
+    volumes:
+      - postgres-data:/bitnami/postgresql
+      - ./docker/postgres:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: bitnamilegacy/redis:8.0.2
+    environment:
+      REDIS_PASSWORD: next-bullmq
+    ports:
+      - 6379:6379
+
+volumes:
+  postgres-data:
